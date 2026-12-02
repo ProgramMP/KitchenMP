@@ -38,8 +38,10 @@ export default function ErrorPage() {
           />
           <div className={classes.overlay} />
           <div className={classes.content}>
-            <p className={classes.code}>{code}</p>
-            <h1 className={classes.title}>{title}</h1>
+            <h1 className={classes.title}>
+              <div className={classes.code}>{code}</div>
+              <div>{title}</div>
+            </h1>
             <p className={classes.message}>{message}</p>
             <div className={classes.buttons}>
               <Link

@@ -35,25 +35,20 @@
   margin: 0 auto;
 }
 
-.code {
+.title {
+  font-size: 6rem;
   font-family: "Playfair Display", serif;
-  font-size: 9rem;
   font-weight: 700;
   line-height: 1;
-  margin: 0;
+  margin: 0 0 1.5rem;
   color: white;
   letter-spacing: -0.025em;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.37);
   user-select: none;
 }
 
-.title {
-  font-family: "Playfair Display", serif;
-  font-size: 3rem;
-  color: white;
-  margin: 1rem 0 1.5rem;
-  letter-spacing: -0.025em;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.37);
+.code {
+  font-size: 10rem;
 }
 
 .message {
@@ -106,12 +101,12 @@
 }
 
 @media (max-width: 640px) {
-  .code {
-    font-size: 6rem;
+  .title {
+    font-size: 4rem;
   }
 
-  .title {
-    font-size: 2.25rem;
+  .code {
+    font-size: 7rem;
   }
 
   .message {
@@ -120,12 +115,12 @@
 }
 
 @media (max-width: 400px) {
-  .code {
-    font-size: 4.5rem;
+  .title {
+    font-size: 3rem;
   }
 
-  .title {
-    font-size: 1.75rem;
+  .code {
+    font-size: 5rem;
   }
 
   .message {
