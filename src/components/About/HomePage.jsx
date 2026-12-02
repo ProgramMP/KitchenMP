@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import restourant from "../../assets/restourant.jpg";
 import headerClasses from "./HomePage.module.css";
 
@@ -26,18 +27,18 @@ export default function HomePage() {
               ensuring your complete satisfaction.
             </p>
             <div className={headerClasses.headerButtons}>
-              <a
-                href="/reservation"
+              <Link
+                to="/reservation"
                 className={`${headerClasses.headerButton} ${headerClasses.bookTableBtn}`}
               >
                 Book a Table
-              </a>
-              <a
-                href="/menu"
+              </Link>
+              <Link
+                to="/menu"
                 className={`${headerClasses.headerButton} ${headerClasses.viewMenuBtn}`}
               >
                 View Menu
-              </a>
+              </Link>
             </div>
           </div>
         </header>
