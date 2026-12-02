@@ -1,4 +1,3 @@
-import { Outlet } from "react-router-dom";
 import HomePage from "../components/About/HomePage";
 
 export default function MainPage() {

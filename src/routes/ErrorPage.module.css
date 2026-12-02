@@ -1,7 +1,9 @@
 .error {
   position: relative;
-  min-height: calc(100vh - 84px);
-  margin-top: 84px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 84px;
   display: flex;
   align-items: center;
   justify-content: center;

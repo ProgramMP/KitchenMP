@@ -2,7 +2,6 @@ import { useDispatch } from "react-redux";
 import { Link, isRouteErrorResponse, useRouteError } from "react-router-dom";
 import { menuActions } from "../Store/Sandwich";
 import MenuBar from "../components/MenuBar";
-import Footer from "../components/Footer/Footer";
 import restourant from "../assets/restourant.jpg";
 import classes from "./ErrorPage.module.css";
 
@@ -59,7 +58,6 @@ export default function ErrorPage() {
             </div>
           </div>
         </main>
-        <Footer />
       </div>
     </>
   );
