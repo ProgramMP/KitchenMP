@@ -18,13 +18,13 @@ import "./index.css";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/home" />,
-  },
-  {
-    path: "/",
     element: <RootLayout />,
     errorElement: <ErrorPage />,
     children: [
+      {
+        index: true,
+        element: <Navigate to="/home" replace />,
+      },
       {
         path: "/home",
         element: <MainPage />,
