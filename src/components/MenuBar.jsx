@@ -1,17 +1,36 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { FaShoppingCart } from "react-icons/fa";
 import { menuActions } from "../Store/Sandwich";
+import { uiActions } from "../Store/UserProgressContext";
+import Cart from "./Menu/Cart/Cart";
+import Checkout from "./Menu/Cart/Chekout";
 import logo from "../assets/KitchenLogo1.png";
 import classes from "./MenuBar.module.css";
 
+const links = [
+  { to: "/home", label: "Home" },
+  { to: "/menu", label: "Menu" },
+  { to: "/reservation", label: "Reservation" },
+  { to: "/contact-us", label: "Contact Us" },
+];
+
+function linkClass({ isActive }) {
+  return isActive ? classes.listActive : classes.list;
+}
+
 export default function MenuBar() {
   const isMenu = useSelector((state) => state.menu.menu);
+  const items = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
 
-  const [menu, setMenu] = useState();
+  const totalCartItems = items.reduce(
+    (totalNumberOfItems, item) => totalNumberOfItems + item.quantity,
+    0,
+  );
 
-  function handleOpenMenu() {
+  function handleToggleMenu() {
     dispatch(menuActions.showHideMenu());
   }
 
@@ -19,152 +38,86 @@ export default function MenuBar() {
     dispatch(menuActions.hideMenu());
   }
 
+  function handleShowCart() {
+    dispatch(menuActions.hideMenu());
+    dispatch(uiActions.showCart());
+  }
+
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 780) {
+      if (window.innerWidth > 800) {
         dispatch(menuActions.hideMenu());
       }
     };
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (isMenu) {
-      setMenu(
-        <ul className={classes.smenu}>
-          <p>
-            <li>
-              <NavLink
-                onClick={handleOpenMenu}
-                to="/home"
-                className={({ isActive }) =>
-                  isActive ? classes.listActive : classes.list
-                }
-              >
-                Home
-              </NavLink>
-            </li>
-          </p>
-          <p>
-            <li>
-              <NavLink
-                onClick={handleOpenMenu}
-                to="/menu"
-                className={({ isActive }) =>
-                  isActive ? classes.listActive : classes.list
-                }
-              >
-                Menu
-              </NavLink>
-            </li>
-          </p>
-          <p>
-            <li>
-              <NavLink
-                onClick={handleOpenMenu}
-                to="/reservation"
-                className={({ isActive }) =>
-                  isActive ? classes.listActive : classes.list
-                }
-              >
-                Reservation
-              </NavLink>
-            </li>
-          </p>
-          <p>
-            <li>
-              <NavLink
-                onClick={handleOpenMenu}
-                to="/contact-us"
-                className={({ isActive }) =>
-                  isActive ? classes.listActive : classes.list
-                }
-              >
-                Contact Us
-              </NavLink>
-            </li>
-          </p>
-        </ul>,
-      );
-    }
-
-    if (!isMenu) {
-      setMenu(null);
-    }
-  }, [isMenu]);
+  }, [dispatch]);
 
   return (
     <>
       <header className={classes.main}>
-        <a></a>
-        <div>
-          <div
-            onClick={handleOpenMenu}
+        <div className={classes.wrapper}>
+          <button
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded={isMenu}
+            onClick={handleToggleMenu}
             className={isMenu ? classes.buttonChange : classes.button}
           >
             <div className={classes.one}></div>
             <div className={classes.two}></div>
             <div className={classes.three}></div>
-          </div>
-          <div>{menu}</div>
-        </div>
-        <div className={classes.wrapper}>
-          <div>
-            <Link>
-              <img className={classes.menuImg} src={logo} alt="A logo" />
-            </Link>
-          </div>
-          <div>
+          </button>
+
+          <Link to="/home" onClick={handleCloseMenu} className={classes.logo}>
+            <img className={classes.menuImg} src={logo} alt="KitchenMP logo" />
+          </Link>
+
+          <nav className={classes.nav}>
             <ul className={classes.ulist}>
-              <li className={classes.li}>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? classes.listActive : classes.list
-                  }
-                  to="/home"
-                >
-                  Home
-                </NavLink>
-              </li>
-
-              <li className={classes.li}>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? classes.listActive : classes.list
-                  }
-                  to="/menu"
-                >
-                  Menu
-                </NavLink>
-              </li>
-
-              <li className={classes.li}>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? classes.listActive : classes.list
-                  }
-                  to="/reservation"
-                >
-                  Reservation
-                </NavLink>
-              </li>
-
-              <li className={classes.li}>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? classes.listActive : classes.list
-                  }
-                  to="/contact-us"
-                >
-                  Contact Us
-                </NavLink>
-              </li>
+              {links.map((link) => (
+                <li key={link.to} className={classes.li}>
+                  <NavLink className={linkClass} to={link.to}>
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
-          </div>
+
+            <button
+              type="button"
+              className={classes.cart}
+              onClick={handleShowCart}
+              aria-label={`Open cart (${totalCartItems} items)`}
+            >
+              <FaShoppingCart className={classes.cartIcon} />
+              {totalCartItems > 0 && (
+                <span className={classes.badge}>{totalCartItems}</span>
+              )}
+            </button>
+          </nav>
         </div>
+
+        {isMenu && (
+          <ul className={classes.smenu}>
+            {links.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  onClick={handleCloseMenu}
+                  to={link.to}
+                  className={linkClass}
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
+
+      <Cart />
+      <Checkout />
     </>
   );
 }

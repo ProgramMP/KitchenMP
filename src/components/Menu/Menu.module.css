@@ -1,5 +1,5 @@
 .menu {
-  margin-top: 200px;
+  margin-top: calc(84px + 2rem);
   position: relative;
 }
 

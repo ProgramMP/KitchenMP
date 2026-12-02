@@ -1,9 +1,6 @@
 import useHttp from "../../hooks/useHttp";
 import MenuItems from "./MenuItems";
 import ErrorBlock from "../UI/ErrorBlock";
-import Cart from "./Cart/Cart";
-import Checkout from "./Cart/Chekout";
-import CartButton from "./Cart/CartButton";
 import classes from "./Menu.module.css";
 
 const requestConfig = {};
@@ -17,7 +14,6 @@ export default function Menu() {
 
   return (
     <div className={classes.menu}>
-      <CartButton />
       {isLoading ? (
         <p className={classes.fetch}>Fetching meals...</p>
       ) : error ? (
@@ -29,8 +25,6 @@ export default function Menu() {
           ))}
         </div>
       )}
-      <Cart />
-      <Checkout />
     </div>
   );
 }
