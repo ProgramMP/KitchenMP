@@ -6,4 +6,5 @@ body {
   background: rgba(167, 167, 167, 1);
   color: #ffffff;
   min-height: 100vh;
+  min-height: 100dvh;
 }
